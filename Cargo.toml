@@ -1,0 +1,10 @@
+[package]
+name = "resource-hogs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+ratatui = "0.30.2"
+starship-battery = "0.12"
+sysinfo = "0.40.5"
