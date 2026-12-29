@@ -4,6 +4,9 @@ A btop-style live terminal monitor that lists the top resource-consuming apps on
 machine, ranked by a combined CPU + RAM score. Processes are grouped per app, so e.g. all
 of Brave Browser's helper/renderer processes appear as a single row.
 
+<img width="1498" height="878" alt="image" src="https://github.com/user-attachments/assets/f0e2df4e-bff1-4e2d-a13a-24b6942c11ce" />
+
+
 ## Usage
 
 ```sh
