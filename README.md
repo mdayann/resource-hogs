@@ -1,5 +1,7 @@
 # resource-hogs
 
+[![Check](https://github.com/mdayann/resource-hogs/actions/workflows/check.yml/badge.svg)](https://github.com/mdayann/resource-hogs/actions/workflows/check.yml)
+
 A btop-style live terminal monitor that lists the top resource-consuming apps on this
 machine, ranked by a combined CPU + RAM score. Processes are grouped per app, so e.g. all
 of Brave Browser's helper/renderer processes appear as a single row.
