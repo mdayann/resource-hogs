@@ -843,7 +843,7 @@ mod tests {
 
     use super::*;
     use crate::app::{App, Outcome};
-    use crate::data::Collector;
+    use crate::data::{Collector, Hog};
 
     fn buffer_text(backend: &TestBackend) -> String {
         let buf = backend.buffer();
@@ -875,14 +875,34 @@ mod tests {
         None
     }
 
+    fn test_hog(name: &str, pid: u32, cpu_pct: f32, mem_pct: f64, score: f32) -> Hog {
+        Hog {
+            key: name.to_lowercase(),
+            name: name.to_string(),
+            pids: vec![pid],
+            cpu_pct,
+            mem_pct,
+            mem_mb: mem_pct * 16.0,
+            score,
+        }
+    }
+
     #[test]
     fn render_smoke_and_screens() {
         let collector = Collector::new().expect("collector");
         let mut app = App::new(collector, None);
+        app.snapshot.hogs = vec![
+            test_hog("Alpha App", 1001, 50.0, 10.0, 90.0),
+            test_hog("Beta App", 1002, 20.0, 5.0, 50.0),
+            test_hog("Gamma App", 1003, 5.0, 1.0, 20.0),
+        ];
+        app.total_groups = app.snapshot.hogs.len();
+        app.selected = 0;
+        app.table_state.select(Some(0));
 
         let mut terminal = Terminal::new(TestBackend::new(100, 30)).unwrap();
         terminal.draw(|frame| render(frame, &mut app)).unwrap();
-        assert_eq!(row_bg(terminal.backend(), "Brave Browser"), Some(SELECT_BG));
+        assert_eq!(row_bg(terminal.backend(), "Alpha App"), Some(SELECT_BG));
 
         for (w, h) in [(120, 36), (80, 24), (60, 16)] {
             let mut terminal = Terminal::new(TestBackend::new(w, h)).unwrap();
